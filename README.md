@@ -7,7 +7,7 @@ FairCredit is now backed by a reproducible responsible-ML core in `src/model.py`
 - Generates deterministic synthetic applicant data for local reproducibility.
 - Trains a calibrated logistic-regression risk model.
 - Reports AUC and Brier score rather than accuracy alone.
-- Computes group selection rate and true-positive rate for governance review.
+- Computes group selection rate and true-positive rate for governance review. TPR is the share of actual defaults correctly identified as defaults; approval rate is reported separately.
 - Includes tests for model quality and fairness-report shape.
 
 ```bash
@@ -19,7 +19,7 @@ pytest
 
 Run the scoring service with `uvicorn api:app --reload`; it exposes `GET /health` and a validated `POST /score` endpoint. The service returns a risk probability and a review band, never an automatic approval or denial.
 
-FairCredit is a reproducible credit-risk modeling project focused on explainability and governance—not an HTML-only mockup.
+FairCredit is a reproducible credit-risk modeling project focused on explainability and governance—not an HTML-only mockup. It is not a production model or lending decision system.
 
 ## What is implemented
 
